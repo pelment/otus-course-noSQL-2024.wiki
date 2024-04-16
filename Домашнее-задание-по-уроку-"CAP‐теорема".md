@@ -5,3 +5,17 @@
 * Cassandra.
 
 ## Ответ
+### MongoDB
+* Consistensy - 
+* Availability -
+* Partition tolerance -
+
+### MSSQL
+* Consistensy - 
+* Availability -
+* Partition tolerance -
+
+### Cassandra
+* Consistensy - 
+* Availability -
+* Partition tolerance -
