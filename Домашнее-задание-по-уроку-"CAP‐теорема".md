@@ -6,16 +6,33 @@
 
 ## Ответ
 ### MongoDB
-* Consistensy - 
+* Consistency - 
 * Availability -
 * Partition tolerance -
 
 ### MSSQL
-* Consistensy - 
+* Consistency - 
 * Availability -
 * Partition tolerance -
 
-### Cassandra
-* Consistensy - 
-* Availability -
+### Apache Cassandra
+Относится к классу отказоустойчивых распределенных СУБД, устроенных по принципу "ключ-значение". 
+Обеспечивает автоматическую репликацию на несколько узлов. 
+
+#### Доступность в Cassandra
+Все узлы в этой СУБД - равноправны, клиенты могут обратиться к любому узлу для записи и чтения. Поэтому выход из строя одного из узлов не влияет на доступность.
+
+#### Обеспечение согласованности в Cassandra
+Cassandra предоставляет несколько уровней согласованности для операций записи и чтения. Уровень определяет количество узлов-реплик, к которым 
+| Уровень | Чтение | Запись |
+|----------|----------|----------|
+| ANY (0)  | Cell 2   | Cell 3   |
+| ONE (1)  | Cell 5   | Cell 6   |
+| TWO (2)  | Cell 8   | Cell 9   |
+| THREE (3) | Cell 2   | Cell 3   |
+| QUORUM (4) | Cell 5   | Cell 6   |
+| ALL (5)  | Cell 8   | Cell 9   |
+| LOCAL_QUORUM (6)  | Cell 8   | Cell 9   |
+| EACH_QUORUM (7)   | Cell 8   | Cell 9   |
+
 * Partition tolerance -
