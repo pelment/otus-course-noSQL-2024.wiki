@@ -7,7 +7,7 @@
 
 Запуск в командной строке Windows:
 
-ssh -i C:\Users\KaftanDV\ssh-test-2024 kaftan-admin@51.250.123.8
+ssh -i C:\Users\KaftanDV\ssh-test-2024 kaftan-admin@84.201.184.122
 
 ## Работа с докер-контейнером с MondoDB 6.0 в VM
 Версия СУБД: 
