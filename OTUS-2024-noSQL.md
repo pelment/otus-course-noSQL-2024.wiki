@@ -27,6 +27,18 @@ docker run --name mongodb -d mongodb/mongodb-community-server:$MONGODB_VERSION
 * Запуск: docker run mongodb
 * Останов: docker stop mongodb
 
+## Работа с MongoDB в VM без докера
+sudo systemctl start mongod
+
+sudo systemctl enable mongod
+
+sudo systemctl start mongod
+
+sudo systemctl restart mongod
+
+
+
+
 ## Работа с эластиком в VM
 sudo systemctl start elasticsearch.service
 пароль elastic pelment1
