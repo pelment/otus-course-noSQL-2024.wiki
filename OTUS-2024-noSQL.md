@@ -9,8 +9,13 @@
 
 ssh -i C:\Users\KaftanDV\kaftan-admin-2024 kaftan-admin@84.201.184.138
 
-Тоннель
+Тоннель для эластика
 ssh -i C:\Users\KaftanDV\kaftan-admin-2024 -L 9200:localhost:9200 kaftan-admin@84.201.184.138
+
+Тоннель для монги
+ssh -i C:\Users\KaftanDV\kaftan-admin-2024 -L 27017:localhost:27017 kaftan-admin@84.201.184.138
+
+scp -i C:\Users\KaftanDV\kaftan-admin-2024 C:\Users\KaftanDV\Downloads\Mall_Customers.csv kaftan-admin@84.201.184.138:/home/kaftan-admin/
 
 ## Работа с докер-контейнером с MondoDB 6.0 в VM
 Версия СУБД: 
@@ -32,7 +37,7 @@ sudo systemctl start mongod
 
 sudo systemctl enable mongod
 
-sudo systemctl start mongod
+sudo systemctl status mongod
 
 sudo systemctl restart mongod
 
