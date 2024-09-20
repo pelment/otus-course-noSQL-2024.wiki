@@ -10,7 +10,7 @@ MongoDB развернута на VM в Яндекс-Облаке.
 
 ## Выполнение запросов
 ### Запрос 1: поиск по полю
-db.test_collection.find({ Age: { $gte: 60 }, Genre: "Male" })
+db.test_collection.find({ "Age": { $gte: 60 }, "Genre": "Male" })
 
 #### Скорость выполнения без дополнительных индексов: 
 120 documents returned
@@ -43,10 +43,12 @@ Query used the following index: Age
 
 ### Запрос 3: Фильтрация документов по диапазону Spending Score (1-100) и группировка по возрастным категориям
 Как делятся относительно пенсионного возраста посетители, которые имеют расходы от 40 до 60? 
+
 db.test_collection.aggregate([
   { $match: { "Spending Score (1-100)": { $gte: 40, $lte: 60 } } },
   { $group: { _id: { $cond: [{ $gte: ["$Age", 60]}, "Retiree", "Adult"] }, count: { $sum: 1 } } }
 ])
+
 Результат:
 _id: "Retiree"
 count: 630
@@ -65,3 +67,13 @@ db.test_collection.updateMany({
 })
 
 Итого 200 документов обновлено.
+
+### Запрос 5: поиск всех документов с параметром Spending Score меньше заявленного 
+db.test_collection.find({ "Spending Score (1-100)": { $gte: 50 }})
+
+1010 documents returned
+2001 documents examined
+1 ms execution time
+Is not sorted in memory
+0 index keys examined
+No index available for this query.
