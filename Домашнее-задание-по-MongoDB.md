@@ -127,3 +127,5 @@ db.test_collection.find({ "Spending Score (1-100)": { $gte: 50 }, "Age": {$lte: 
 1. Age_1  
 2. Spending Score (0-100)_1
 3. Без индексов
+
+Индекс по возрасту в этом запросе оказался эффективнее
