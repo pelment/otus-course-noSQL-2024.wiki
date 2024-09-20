@@ -6,7 +6,8 @@ MongoDB развернута на VM в Яндекс-Облаке.
 Загружен 10 раз -- итого 2000 документов (CustomerID в итоге дублируются, но зато заметна разница в скорости запросов).
 
 ### Индексы
-Индекс Age (type 1). 
+Индекс Age_1 - для запросов по возрасту.
+Индекс Spending Score (1-100)_1 - для запросов по Spending Score (1-100).
 
 ## Выполнение запросов
 ### Запрос 1: поиск по полю
@@ -85,8 +86,44 @@ db.test_collection.find({ "Spending Score (1-100)": { $gte: 50 }})
 * 1 ms execution time
 * Is not sorted in memory
 * 1010 index keys examined
-* Query used the following index:
-* Spending Score (1-100)
+* Query used the following index: Spending Score (1-100)
 
 #### Разница в скорости
 Просмотрено в два раза меньше документов
+
+### Запрос 5: поиск всех документов с параметром Spending Score меньше заявленного и возрастом до 30 лет
+db.test_collection.find({ "Spending Score (1-100)": { $gte: 50 }, "Age": {$lte: 20}})
+
+#### Скорость выполнения с индексом Age_1: 
+* 80 documents returned
+* 170 documents examined
+* 0 ms execution time
+* Is not sorted in memory
+* 170 index keys examined
+* Query used the following index: Age
+
+#### Скорость выполнения с индексом по полю Spending Score:
+* 80 documents returned
+* 1010 documents examined
+* 1 ms execution time
+* Is not sorted in memory
+* 1010 index keys examined
+* Query used the following index: Spending Score (1-100)
+
+#### Скорость выполнения без индексов:
+* 80 documents returned
+* 2001 documents examined
+* 1 ms execution time
+* Is not sorted in memory
+* 0 index keys examined
+* No index available for this query.
+
+#### Разница в скорости
+По количеству просмотренных документов
+
+170 << 1010 << 2001
+
+Итого:
+1. Age_1  
+2. Spending Score (0-100)_1
+3. Без индексов
