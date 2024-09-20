@@ -13,20 +13,20 @@ MongoDB развернута на VM в Яндекс-Облаке.
 db.test_collection.find({ "Age": { $gte: 60 }, "Genre": "Male" })
 
 #### Скорость выполнения без дополнительных индексов: 
-120 documents returned
-2000 documents examined
-1 ms execution time
-Is not sorted in memory
-0 index keys examined
-No index available for this query.
+* 120 documents returned
+* 2000 documents examined
+* 1 ms execution time
+* Is not sorted in memory
+* 0 index keys examined
+* No index available for this query.
 
 #### Скорость выполнения при наличии индекса Age_1:
-120 documents returned
-200 documents examined
-0 ms execution time
-Is not sorted in memory
-200 index keys examined
-Query used the following index: Age
+* 120 documents returned
+* 200 documents examined
+* 0 ms execution time
+* Is not sorted in memory
+* 200 index keys examined
+* Query used the following index: Age
 
 #### Разница в скорости
 Более чем в 10 раз.
@@ -50,11 +50,11 @@ db.test_collection.aggregate([
 ])
 
 Результат:
-_id: "Retiree"
-count: 630
+* _id: "Retiree"
+* count: 630
 
-_id: "Adult"
-count: 160
+* _id: "Adult"
+* count: 160
 
 ### Запрос 4: обновление всех документов, обладающих общим свойством
 db.test_collection.updateMany({
@@ -71,9 +71,22 @@ db.test_collection.updateMany({
 ### Запрос 5: поиск всех документов с параметром Spending Score меньше заявленного 
 db.test_collection.find({ "Spending Score (1-100)": { $gte: 50 }})
 
-1010 documents returned
-2001 documents examined
-1 ms execution time
-Is not sorted in memory
-0 index keys examined
-No index available for this query.
+#### Скорость выполнения без дополнительных индексов: 
+* 1010 documents returned
+* 2001 documents examined
+* 1 ms execution time
+* Is not sorted in memory
+* 0 index keys examined
+* No index available for this query.
+
+#### Скорость выполнения с индексом по полю Spending Score:
+* 1010 documents returned
+* 1010 documents examined
+* 1 ms execution time
+* Is not sorted in memory
+* 1010 index keys examined
+* Query used the following index:
+* Spending Score (1-100)
+
+#### Разница в скорости
+Просмотрено в два раза меньше документов
